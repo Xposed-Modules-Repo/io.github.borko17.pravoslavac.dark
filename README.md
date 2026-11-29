@@ -18,6 +18,7 @@ i prikazu teksta.
 - **Fontovi**: poseban tab; za svaki tekst ćirilični Google font i veličina. Fontovi nisu u aplikaciji, preuzimaju se
   po izboru (vidi odeljak *Fontovi*).
 - **Prenos tema** preko klipborda (kopiraj sve / učitaj kopirane).
+- **Rezervna kopija u datoteku**: izvoz i uvoz svih podešavanja (opcije, teme, izbor fontova) u jednu `.json` datoteku.
 - **Preskakanje uvodnog ekrana** (splash).
 - **Otvaranje kalendara pri pokretanju** (tekući mesec) umesto žitija za tekući dan.
 - **Tekst poravnat levo** umesto obostranog (justified) – u WebView sadržaju i u nativnim `TextView` poljima.
@@ -85,9 +86,26 @@ Promena opcije „Tekst poravnat levo“ primenjuje se kad zatvorite podešavanj
 
 Nema više prekidača za isključivanje tema: originalne boje aplikacije su ugrađena tema **Православац** (vidi niže).
 
+#### Rezervna kopija
+
+Pri dnu taba **Opcije**: **Izvezi u datoteku** (sistemski izbor mjesta i imena, `pravoslavac-dark-podesavanja-<datum>.json`) i **Uvezi iz datoteke**.
+Datoteka sadrži opcije, sve teme, izabranu temu i izbor fontova po tekstovima. Sami fontovi se ne čuvaju: fontovi iz
+datoteke koji nisu preuzeti na tom telefonu vraćaju se na originalni, a obavještenje nabraja koje treba ponovo preuzeti
+(tab Fontovi). Uvoz **zamjenjuje** trenutna podešavanja (prije toga traži potvrdu). Datoteka iz Pravoslavca može se
+uvesti i u Житије светих i obrnuto. Birač datoteka otvara modul (`BackupActivity`), jer Pravoslavac nema vlastitu
+dozvolu ni obradu rezultata; zato modul mora ostati instaliran i vidljiv Pravoslavcu (System Framework u LSPosed-u).
+
 ### Tab Teme
 
-Gore je lista tema. Prva je ugrađena tema **Православац**: originalne boje aplikacije (modul ih ne dira). Ona je samo za
+Gore su opcije za **Automatsku temu**:
+
+- **Isključeno (ručni izbor)** – tema se bira ručno sa liste ispod.
+- **Prema sistemskoj temi** – prebacuje se između izabrane svetle i tamne teme zavisno od sistemskog tamnog režima telefona.
+- **Prema satnici (dobu dana)** – prebacuje se između izabrane svetle i tamne teme prema satima (podesiv početak svetle i tamne teme, npr. 07:00 – 19:00).
+
+Kada je uključena automatska tema, možete izabrati koja se tema koristi kao svetla a koja kao tamna (npr. ugrađena tema **Православац** kao svetla, a **Тамна** ili vaša prilagođena tema kao tamna). Dodir na temu u listi ručnog izbora automatski prebacuje režim na ručni izbor.
+
+Prva u listi je ugrađena tema **Православац**: originalne boje aplikacije (modul ih ne dira). Ona je samo za
 izbor, nema dugme **⋮** (nema uređivanja, preimenovanja, kopiranja ni brisanja). Fontovi, levo poravnanje i ostale opcije
 rade i uz nju. Prelaz između nje i ostalih tema ponovo pravi ekran aplikacije. Ako je ranije bio isključen prekidač „Teme“,
 izabrana je „Православац“.
